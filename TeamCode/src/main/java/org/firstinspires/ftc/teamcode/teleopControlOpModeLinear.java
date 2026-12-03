@@ -1,11 +1,11 @@
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+package org.firstinspires.ftc.teamcode;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.Range;
 
 
 @TeleOp(name="TeleOp Linear OpMode", group="Linear OpMode")
@@ -42,10 +42,10 @@ public class teleopControlOpModeLinear extends LinearOpMode {
     private static final double LEFT_SERVO_START_DEG  = 240.0; //(135+105)
     private static final double RIGHT_SERVO_START_DEG =  30.0; //(135-105)
 
-    private static final double SERVO_TRAVEL_DEG = 105.0;
+    private static final double SERVO_TRAVEL_DEG = 150.0;
 
     // Intermediate angle to filter Nectar away from the robot.
-    private static final double SERVO_MID_DEG = 50.0;
+    private static final double SERVO_MID_DEG = 80.0;
 
 // ============================================================
 
@@ -77,7 +77,7 @@ public class teleopControlOpModeLinear extends LinearOpMode {
     private double catapultActivePower = 0;
     private boolean previousUpButton = false;
 
-    private static final double SERVO_POWER = 0.5;
+    private static final double SERVO_POWER = 0.8;
 
     // Converts a physical angle in degrees to a servo position value (0.0–1.0).
     private static double angleToServo(double angleDeg) {
@@ -141,7 +141,7 @@ public class teleopControlOpModeLinear extends LinearOpMode {
             double max;
 
             // Gamepad stick Y is negative when pushed forward; negate so forward = positive axial.
-            double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
+            double axial   = gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             double lateral = -gamepad1.left_stick_x;  // Remove negative sign if strafing wrong direction
             double yaw     = -gamepad1.right_stick_x; // Remove negative sign if turning wrong direction
 
